@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MC배 시안 A 큐시트</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<style>
+/* 시안 A: 녹화 큐시트. 페이지 전체가 녹화 30분 전부터 큐 사인까지의 진행표. 왼쪽 타임코드 레일 + 오른쪽 내용. */
+:root {
+  --floor: #eef0f2;   /* 스튜디오 바닥 회백색 */
+  --ink: #0c0e11;
+  --muted: #59606a;
+  --rule: #c4c8ce;
+  --tally: #e3241b;   /* 탤리 라이트 빨강: 큐 사인에만 사용 */
+  --display: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--floor); color: var(--ink); font-family: var(--display); font-size: 17px; line-height: 1.65; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.page { width: min(1240px, 100% - 48px); margin-inline: auto; }
+
+/* 상단 바 */
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 2px solid var(--ink); }
+.bar b { font-weight: 800; font-size: 19px; letter-spacing: -.02em; }
+.lamp { display: inline-flex; align-items: center; gap: 8px; }
+.lamp::before { content: ""; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.lamp.on::before { background: var(--tally); border-color: var(--tally); box-shadow: 0 0 0 4px rgb(227 36 27 / .18); }
+.bar nav { display: flex; gap: 22px; }
+.bar nav a { text-decoration: none; }
+.bar nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* 큐 행: 타임코드 | 내용 */
+.cue { display: grid; grid-template-columns: 150px 1fr; gap: 32px; padding: 56px 0; border-bottom: 1px solid var(--rule); }
+.cue > * { min-width: 0; }
+.cue > .tc { color: var(--muted); padding-top: 6px; }
+.cue > .tc strong { display: block; color: var(--ink); font-weight: 500; font-size: 15px; }
+h1 { font-size: clamp(40px, 7.2vw, 104px); font-weight: 800; line-height: 1.08; letter-spacing: -.045em; text-wrap: balance; }
+h1 em { font-style: normal; color: var(--tally); }
+h2 { font-size: clamp(26px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; margin-bottom: 28px; text-wrap: balance; }
+
+.hero { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: end; }
+.hero p { font-size: 20px; margin-top: 28px; max-width: 30em; }
+.hero p b { font-weight: 700; }
+.shot { background: #dcdfe3; border: 1px solid var(--rule); display: grid; place-items: center; color: var(--muted); }
+.hero .shot { aspect-ratio: 3 / 4; }
+.go { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; padding: 15px 26px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
+.go:hover { background: var(--tally); }
+:focus-visible { outline: 2px solid var(--tally); outline-offset: 3px; }
+
+/* 진행표 */
+.rundown { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
+.rundown td { padding: 16px 16px 16px 0; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
+.rundown td:first-child { width: 110px; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.rundown td:nth-child(2) { font-weight: 700; font-size: 19px; width: 32%; }
+.rundown td:last-child { color: var(--muted); }
+.rundown tr.now td { color: var(--tally); }
+.rundown tr.now td:nth-child(2) { font-size: 24px; }
+
+/* 크레딧 */
+.credits { list-style: none; padding: 0; border-top: 2px solid var(--ink); }
+.credits li { display: grid; grid-template-columns: 90px 1fr auto; gap: 20px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+.credits b { font-size: clamp(22px, 3vw, 36px); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; }
+.credits span:last-child { color: var(--muted); font-size: 15px; text-align: right; }
+
+.figs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 2px solid var(--ink); }
+.figs div { padding: 20px 20px 4px 0; }
+.figs div + div { border-left: 1px solid var(--rule); padding-left: 20px; }
+.figs strong { display: block; font-size: clamp(40px, 6vw, 76px); font-weight: 800; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.figs span { color: var(--muted); font-size: 15px; display: block; margin-top: 10px; }
+
+.press { list-style: none; padding: 0; }
+.press li { padding: 16px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: baseline; }
+.press li:first-child { border-top: 2px solid var(--ink); }
+.press a { font-weight: 600; text-decoration: none; }
+.press a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.reel { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
+.reel > * { min-width: 0; }
+.reel > .shot { aspect-ratio: 16 / 9; }
+.reel .side { display: grid; gap: 12px; }
+.reel .side .shot { min-height: 120px; }
+
+/* 큐 사인: 여기서만 화면이 어두워지고 빨간 불이 켜진다 */
+.onair { background: var(--ink); color: #fff; margin-top: -1px; }
+.onair .cue { border: 0; padding: 80px 0; }
+.onair .tc, .onair .tc strong { color: var(--tally); }
+.onair .tc strong.lamp { display: flex; }
+.onair h2 { font-size: clamp(34px, 5.6vw, 76px); letter-spacing: -.045em; margin-bottom: 36px; }
+.contact { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid #3a3e45; }
+.contact div { padding: 18px 0; border-bottom: 1px solid #3a3e45; }
+.contact dt { color: #9aa1ab; }
+.contact dd { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
+footer { background: var(--ink); color: #9aa1ab; padding: 0 0 32px; }
+
+@media (max-width: 760px) {
+  .bar nav a:not(:last-child) { display: none; }
+  .cue { grid-template-columns: 1fr; gap: 14px; padding: 40px 0; }
+  .hero, .reel, .contact { grid-template-columns: 1fr; }
+  .hero .shot { max-width: 240px; }
+  .rundown td { display: block; padding: 2px 0; border: 0; width: auto !important; }
+  .rundown tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .credits li { grid-template-columns: 1fr; gap: 2px; }
+  .credits span:last-child { text-align: left; }
+  .press li { grid-template-columns: 1fr; gap: 2px; }
+  .figs strong { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="bar">
+    <b>MC배</b>
+    <span class="mono lamp">Standby · 녹화 전</span>
+    <nav class="mono"><a href="#work">출연</a><a href="#reel">영상</a><a href="#contact">섭외 문의</a></nav>
+  </header>
+
+  <section class="cue">
+    <div class="tc mono"><strong>−30:00</strong>객석 입장</div>
+    <div class="hero">
+      <div>
+        <h1>카메라에 <em>빨간 불</em>이 들어오기 전, 30분.</h1>
+        <p>그 시간을 맡는 사람입니다. <b>기쁨 두 배, 행복 두 배, 사전 MC 배영현.</b> KBS 〈불후의 명곡〉과 〈열린음악회〉 객석이 녹화 전에 가장 먼저 만나는 얼굴입니다.</p>
+        <a class="go" href="#contact">섭외 문의 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="shot mono">프로필 사진</div>
+    </div>
+  </section>
+
+  <section class="cue">
+    <div class="tc mono"><strong>−25:00</strong>사전 MC가 하는 일</div>
+    <div>
+      <h2>본 녹화가 한 번에 가도록, 객석을 먼저 준비시킵니다.</h2>
+      <table class="rundown">
+        <tr><td>−30:00</td><td>인사와 자리 안내</td><td>처음 온 방청객도 긴장을 풀도록 먼저 말을 겁니다.</td></tr>
+        <tr><td>−20:00</td><td>박수 · 환호 리허설</td><td>카메라에 담길 리액션을 미리 맞춰 봅니다.</td></tr>
+        <tr><td>−10:00</td><td>녹화 안내</td><td>촬영 · 이동 · 휴대전화 등 제작진 전달 사항을 정리합니다.</td></tr>
+        <tr><td>−03:00</td><td>분위기 끌어올리기</td><td>출연자가 등장하는 순간 객석 온도가 가장 높도록.</td></tr>
+        <tr class="now"><td>00:00</td><td>큐.</td><td>무대를 본 MC에게 넘기고, 쉬는 시간마다 다시 올라옵니다.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="cue" id="work">
+    <div class="tc mono"><strong>−20:00</strong>출연</div>
+    <div>
+      <h2>고정으로 서는 무대</h2>
+      <ul class="credits">
+        <li><span class="mono">KBS2</span><b>불후의 명곡</b><span>사전 MC</span></li>
+        <li><span class="mono">KBS1</span><b>열린음악회</b><span>사전 MC</span></li>
+        <li><span class="mono">시상식</span><b>청룡시리즈어워즈</b><span>사전 MC</span></li>
+        <li><span class="mono">추가</span><b>[콘서트 · 기업 행사 · 축제]</b><span>본인 확인 후 기재</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cue">
+    <div class="tc mono"><strong>−15:00</strong>기록</div>
+    <div>
+      <div class="figs">
+        <div><strong>2005</strong><span>첫 진행. 올해로 20년이 넘었습니다.</span></div>
+        <div><strong>23</strong><span>한때 동시에 맡았던 고정 프로그램 수</span></div>
+        <div><strong>2024</strong><span>KBS 연예대상 올해의 스태프상</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cue">
+    <div class="tc mono"><strong>−10:00</strong>보도</div>
+    <ul class="press">
+      <li><span class="mono">KBS1 인간극장</span><a href="https://www.youtube.com/watch?v=_g72Sth6G6s">기쁨 두 배, 행복 두 배, MC배입니다 (5부작, 2024)</a></li>
+      <li><span class="mono">엑스포츠뉴스</span><a href="https://www.xportsnews.com/article/1947012">“‘사전 MC계 전현무’ 자부심, 고정 23개까지도”</a></li>
+      <li><span class="mono">경기신문</span><a href="https://www.kgnews.co.kr/news/article.html?no=859855">콘서트의 문을 여는 입담, 관객 사로잡는 사전 MC</a></li>
+      <li><span class="mono">조이뉴스24</span><a href="https://www.joynews24.com/view/1786253">대기업 퇴사, 10년 차 사전 MC… MC배의 진짜 무대</a></li>
+    </ul>
+  </section>
+
+  <section class="cue" id="reel">
+    <div class="tc mono"><strong>−05:00</strong>영상</div>
+    <div class="reel">
+      <div class="shot mono">대표 진행 영상</div>
+      <div class="side"><div class="shot mono">현장 영상 2</div><div class="shot mono">현장 영상 3</div></div>
+    </div>
+  </section>
+</div>
+
+<section class="onair" id="contact">
+  <div class="page">
+    <div class="cue">
+      <div class="tc mono"><strong class="lamp on">00:00 큐</strong></div>
+      <div>
+        <h2>다음 녹화장은 어디입니까?</h2>
+        <dl class="contact">
+          <div><dt class="mono">전화</dt><dd>[전화번호]</dd></div>
+          <div><dt class="mono">이메일</dt><dd>[이메일]</dd></div>
+          <div><dt class="mono">유튜브</dt><dd>MC배채널</dd></div>
+          <div><dt class="mono">스레드</dt><dd>@mcbae_</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="page mono">© 2026 MC배 배영현</div></footer>
+</body>
+</html>
