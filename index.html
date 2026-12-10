@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MC배 시안 A 큐시트</title>
-<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<title>사전 MC MC배</title>
+<meta name="description" content="KBS 불후의 명곡, 열린음악회 사전 MC 배영현. 녹화 전 30분을 맡습니다. 섭외 문의.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 /* 시안 A: 녹화 큐시트. 페이지 전체가 녹화 30분 전부터 큐 사인까지의 진행표. 왼쪽 타임코드 레일 + 오른쪽 내용. */
 :root {
@@ -43,11 +44,11 @@ h1 { font-size: clamp(40px, 7.2vw, 104px); font-weight: 800; line-height: 1.08; 
 h1 em { font-style: normal; color: var(--tally); }
 h2 { font-size: clamp(26px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; margin-bottom: 28px; text-wrap: balance; }
 
-.hero { display: grid; grid-template-columns: 1fr 300px; gap: 40px; align-items: end; }
-.hero p { font-size: 20px; margin-top: 28px; max-width: 30em; }
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; align-items: end; margin-top: 44px; }
+.hero > * { min-width: 0; }
+.hero p { font-size: 20px; max-width: 30em; }
 .hero p b { font-weight: 700; }
 .shot { background: #dcdfe3; border: 1px solid var(--rule); display: grid; place-items: center; color: var(--muted); }
-.hero .shot { aspect-ratio: 3 / 4; }
 .go { display: inline-flex; align-items: center; gap: 10px; margin-top: 32px; padding: 15px 26px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
 .go:hover { background: var(--tally); }
 :focus-visible { outline: 2px solid var(--tally); outline-offset: 3px; }
@@ -79,11 +80,17 @@ h2 { font-size: clamp(26px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03
 .press a { font-weight: 600; text-decoration: none; }
 .press a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-.reel { display: grid; grid-template-columns: 2fr 1fr; gap: 12px; }
-.reel > * { min-width: 0; }
-.reel > .shot { aspect-ratio: 16 / 9; }
-.reel .side { display: grid; gap: 12px; }
-.reel .side .shot { min-height: 120px; }
+.reel { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.vid { min-width: 0; }
+.play { display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0; background: var(--ink); cursor: pointer; overflow: hidden; }
+.play img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .2s; }
+.play::after { content: ""; position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: 60px; height: 60px; border-radius: 50%; background: var(--tally) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6.5v11l9-5.500z'/%3E%3C/svg%3E") center / 26px no-repeat; }
+.play:hover img { opacity: .82; }
+.vid iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: var(--ink); }
+.vid figcaption { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; padding-top: 10px; font-size: 15px; }
+.vid figcaption a { font-weight: 600; text-underline-offset: 4px; text-align: right; }
+.reel .vid figcaption { flex-direction: column; gap: 2px; }
+.reel .vid figcaption a { text-align: left; }
 
 /* 큐 사인: 여기서만 화면이 어두워지고 빨간 불이 켜진다 */
 .onair { background: var(--ink); color: #fff; margin-top: -1px; }
@@ -101,7 +108,6 @@ footer { background: var(--ink); color: #9aa1ab; padding: 0 0 32px; }
   .bar nav a:not(:last-child) { display: none; }
   .cue { grid-template-columns: 1fr; gap: 14px; padding: 40px 0; }
   .hero, .reel, .contact { grid-template-columns: 1fr; }
-  .hero .shot { max-width: 240px; }
   .rundown td { display: block; padding: 2px 0; border: 0; width: auto !important; }
   .rundown tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--rule); }
   .credits li { grid-template-columns: 1fr; gap: 2px; }
@@ -121,13 +127,18 @@ footer { background: var(--ink); color: #9aa1ab; padding: 0 0 32px; }
 
   <section class="cue">
     <div class="tc mono"><strong>−30:00</strong>객석 입장</div>
-    <div class="hero">
+    <div>
+      <h1>카메라에 <em>빨간 불</em>이 들어오기 전, 30분.</h1>
+      <div class="hero">
       <div>
-        <h1>카메라에 <em>빨간 불</em>이 들어오기 전, 30분.</h1>
         <p>그 시간을 맡는 사람입니다. <b>기쁨 두 배, 행복 두 배, 사전 MC 배영현.</b> KBS 〈불후의 명곡〉과 〈열린음악회〉 객석이 녹화 전에 가장 먼저 만나는 얼굴입니다.</p>
         <a class="go" href="#contact">섭외 문의 <span aria-hidden="true">→</span></a>
       </div>
-      <div class="shot mono">프로필 사진</div>
+      <figure class="vid">
+        <button class="play" data-id="gBXTiB4w1y4" aria-label="영상 재생: 불후의 명곡 무대에 선 MC배"><img src="https://i.ytimg.com/vi/gBXTiB4w1y4/maxresdefault.jpg" alt="불후의 명곡 무대에서 마이크를 든 MC배" width="1280" height="720"></button>
+        <figcaption><span class="mono">KBS2 불후의 명곡</span><a href="https://www.youtube.com/watch?v=gBXTiB4w1y4">유튜브에서 보기</a></figcaption>
+      </figure>
+      </div>
     </div>
   </section>
 
@@ -153,7 +164,8 @@ footer { background: var(--ink); color: #9aa1ab; padding: 0 0 32px; }
         <li><span class="mono">KBS2</span><b>불후의 명곡</b><span>사전 MC</span></li>
         <li><span class="mono">KBS1</span><b>열린음악회</b><span>사전 MC</span></li>
         <li><span class="mono">시상식</span><b>청룡시리즈어워즈</b><span>사전 MC</span></li>
-        <li><span class="mono">추가</span><b>[콘서트 · 기업 행사 · 축제]</b><span>본인 확인 후 기재</span></li>
+        <li><span class="mono">시상식</span><b>서울드라마어워즈 2022</b><span>레드카펫 MC</span></li>
+        <li><span class="mono">콘서트</span><b>광복 80주년 서울시 기념 콘서트</b><span>사전 MC</span></li>
       </ul>
     </div>
   </section>
@@ -182,8 +194,18 @@ footer { background: var(--ink); color: #9aa1ab; padding: 0 0 32px; }
   <section class="cue" id="reel">
     <div class="tc mono"><strong>−05:00</strong>영상</div>
     <div class="reel">
-      <div class="shot mono">대표 진행 영상</div>
-      <div class="side"><div class="shot mono">현장 영상 2</div><div class="shot mono">현장 영상 3</div></div>
+      <figure class="vid">
+        <button class="play" data-id="RcUOxLc-UJ4" aria-label="영상 재생: 콘서트 사전 진행"><img src="https://i.ytimg.com/vi/RcUOxLc-UJ4/maxresdefault.jpg" alt="콘서트 무대에서 객석을 향해 진행하는 MC배" width="1280" height="720" loading="lazy"></button>
+        <figcaption><span class="mono">광복 80주년 서울시 기념 콘서트</span><a href="https://www.youtube.com/watch?v=RcUOxLc-UJ4">콘서트 사전 진행</a></figcaption>
+      </figure>
+      <figure class="vid">
+        <button class="play" data-id="_g72Sth6G6s" aria-label="영상 재생: 기쁨 두 배, 행복 두 배, MC배입니다"><img src="https://i.ytimg.com/vi/_g72Sth6G6s/maxresdefault.jpg" alt="인간극장에 출연한 MC배" width="1280" height="720" loading="lazy"></button>
+        <figcaption><span class="mono">KBS1 인간극장 5부작</span><a href="https://www.youtube.com/watch?v=_g72Sth6G6s">기쁨 두 배, 행복 두 배, MC배입니다</a></figcaption>
+      </figure>
+      <figure class="vid">
+        <button class="play" data-id="Vei4_uXXTVM" aria-label="영상 재생: 레드카펫 진행"><img src="https://i.ytimg.com/vi/Vei4_uXXTVM/maxresdefault.jpg" alt="서울드라마어워즈 레드카펫에 선 MC배" width="1280" height="720" loading="lazy"></button>
+        <figcaption><span class="mono">서울드라마어워즈 2022</span><a href="https://www.youtube.com/watch?v=Vei4_uXXTVM">레드카펫 진행</a></figcaption>
+      </figure>
     </div>
   </section>
 </div>
@@ -197,13 +219,26 @@ footer { background: var(--ink); color: #9aa1ab; padding: 0 0 32px; }
         <dl class="contact">
           <div><dt class="mono">전화</dt><dd>[전화번호]</dd></div>
           <div><dt class="mono">이메일</dt><dd>[이메일]</dd></div>
-          <div><dt class="mono">유튜브</dt><dd>MC배채널</dd></div>
-          <div><dt class="mono">스레드</dt><dd>@mcbae_</dd></div>
+          <div><dt class="mono">유튜브</dt><dd><a href="https://www.youtube.com/@mcbae">MC배채널</a></dd></div>
+          <div><dt class="mono">스레드</dt><dd><a href="https://www.threads.com/@mcbae_">@mcbae_</a></dd></div>
         </dl>
       </div>
     </div>
   </div>
 </section>
 <footer><div class="page mono">© 2026 MC배 배영현</div></footer>
+<script>
+// 썸네일을 누르면 그 자리에서 유튜브 영상을 재생합니다.
+document.querySelectorAll('.play').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0';
+    f.title = b.getAttribute('aria-label').replace('영상 재생: ', '');
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    b.replaceWith(f);
+  });
+});
+</script>
 </body>
 </html>
