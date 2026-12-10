@@ -101,6 +101,10 @@ h2 { font-size: clamp(26px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.03
 .contact { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid #3a3e45; }
 .contact div { padding: 18px 0; border-bottom: 1px solid #3a3e45; }
 .contact dt { color: #9aa1ab; }
+.contact .tel { grid-column: 1 / -1; }
+.contact .tel dd { font-size: clamp(34px, 5vw, 60px); font-weight: 800; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.contact a { text-decoration: none; }
+.contact a:hover { color: var(--tally); }
 .contact dd { margin: 4px 0 0; font-size: 22px; font-weight: 700; }
 footer { background: var(--ink); color: #9aa1ab; padding: 0 0 32px; }
 
@@ -217,8 +221,7 @@ footer { background: var(--ink); color: #9aa1ab; padding: 0 0 32px; }
       <div>
         <h2>다음 녹화장은 어디입니까?</h2>
         <dl class="contact">
-          <div><dt class="mono">전화</dt><dd>[전화번호]</dd></div>
-          <div><dt class="mono">이메일</dt><dd>[이메일]</dd></div>
+          <div class="tel"><dt class="mono">전화 · 문자</dt><dd><a href="tel:01033988931">010-3398-8931</a></dd></div>
           <div><dt class="mono">유튜브</dt><dd><a href="https://www.youtube.com/@mcbae">MC배채널</a></dd></div>
           <div><dt class="mono">스레드</dt><dd><a href="https://www.threads.com/@mcbae_">@mcbae_</a></dd></div>
         </dl>
